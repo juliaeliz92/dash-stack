@@ -36,7 +36,7 @@ function DataTable<TData extends RowData>({ columns, data, count }: DataTablePro
             <Table className="bg-white text-[12px] border border-gray-200 rounded-lg">
                 <TableHeader className="bg-gray-50 font-extrabold">
                     {table.getHeaderGroups().map((headerGroup) => (
-                        <TableRow key={headerGroup.id}>
+                        <TableRow key={headerGroup.id} className="border border-gray-200">
                             {headerGroup.headers.map((header) => {
                                 return (
                                     <TableHead key={header.id}>
@@ -51,7 +51,7 @@ function DataTable<TData extends RowData>({ columns, data, count }: DataTablePro
                     {table.getRowModel().rows?.length ? (
                         table.getRowModel().rows.map((row) => {
                             return (
-                                <TableRow key={row.id}>
+                                <TableRow key={row.id} className="border border-gray-200">
                                     {row.getVisibleCells().map((cell) =>
                                         <TableCell key={cell.id}>
                                             <table.FlexRender cell={cell} />

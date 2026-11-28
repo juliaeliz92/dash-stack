@@ -4,7 +4,7 @@ import {
     type RowData,
     useTable,
 } from "@tanstack/react-table"
-import { SquarePen, Trash } from "lucide-react"
+import { Trash } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup } from "@/components/ui/button-group"
 import {
@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/table"
 import { features, type DataTableFeatures } from "./data-table-features";
 import { TableFooter } from "@/components";
+import { EditDialog } from "@/components/product-stock";
 
 interface DataTableProps<TData extends RowData> {
     columns: ColumnDef<DataTableFeatures, TData>[]
@@ -39,7 +40,7 @@ function DataTable<TData extends RowData>({ columns, data, count }: DataTablePro
             <Table className="bg-white text-[12px] border border-gray-200 rounded-lg">
                 <TableHeader className="bg-gray-50 font-extrabold">
                     {table.getHeaderGroups().map((headerGroup) => (
-                        <TableRow key={headerGroup.id}>
+                        <TableRow key={headerGroup.id} className="border border-gray-200">
                             {headerGroup.headers.map((header) => {
                                 return (
                                     <TableHead key={header.id}>
@@ -47,7 +48,7 @@ function DataTable<TData extends RowData>({ columns, data, count }: DataTablePro
                                     </TableHead>
                                 )
                             })}
-                            <TableHead className="text-center">Actions</TableHead>
+                            <TableHead className="font-bold">ACTIONS</TableHead>
                         </TableRow>
                     ))}
                 </TableHeader>
@@ -55,7 +56,7 @@ function DataTable<TData extends RowData>({ columns, data, count }: DataTablePro
                     {table.getRowModel().rows?.length ? (
                         table.getRowModel().rows.map((row) => {
                             return (
-                                <TableRow key={row.id}>
+                                <TableRow key={row.id} className="border border-gray-200">
                                     {row.getVisibleCells().map((cell) =>
                                         <TableCell key={cell.id}>
                                             <table.FlexRender cell={cell} />
@@ -63,9 +64,7 @@ function DataTable<TData extends RowData>({ columns, data, count }: DataTablePro
                                     )}
                                     <TableCell className="flex justify-center gap-2">
                                         <ButtonGroup>
-                                            <Button variant="outline" size="sm">
-                                                <SquarePen className="h-4 w-4" />
-                                            </Button>
+                                            <EditDialog />
                                             <Button variant="destructive" size="sm">
                                                 <Trash className="h-4 w-4 text-destructive" />
                                             </Button>
@@ -75,7 +74,7 @@ function DataTable<TData extends RowData>({ columns, data, count }: DataTablePro
                             )
                         })
                     ) : (
-                        <TableRow>
+                        <TableRow className="border border-gray-200">
                             <TableCell colSpan={columns.length} className="h-24 text-center">
                                 No results found.
                             </TableCell>

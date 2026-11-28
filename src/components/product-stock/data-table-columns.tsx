@@ -5,8 +5,11 @@ import type { DataTableFeatures } from "./data-table-features"
 const columnHelper = createColumnHelper<DataTableFeatures, ProductStockProps>()
 
 const productStockTableColumns = columnHelper.columns([
+    columnHelper.accessor("productName", {
+        header: () => <div className="font-bold">NAME</div>
+    }),
     columnHelper.accessor("productImage", {
-        header: () => <div className="font-bold pl-2">Image</div>,
+        header: () => <div className="font-bold pl-2">IMAGE</div>,
         cell: ({row}) => {
             const imageUrl = row.getValue<string>("productImage")
             const altText = row.getValue<string>("productName")
@@ -18,7 +21,7 @@ const productStockTableColumns = columnHelper.columns([
         }
     }),
     columnHelper.accessor("productCategory", {
-        header: () => <div className="font-bold">Category</div>
+        header: () => <div className="font-bold">CATEGORY</div>
     }),
     columnHelper.accessor("productPrice", {
         header: () => <div className="font-bold">PRICE</div>,

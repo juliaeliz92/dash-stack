@@ -11,6 +11,7 @@ import ButtonGroupContainer from "./button-group-container";
 import SelectablePills from "./selectable-pills";
 import Label from "./label";
 import TableFooter from "./table-footer";
+import Pills from "./pills";
 
 export {
     NavBar,
@@ -25,5 +26,6 @@ export {
     ButtonGroupContainer,
     SelectablePills,
     Label,
-    TableFooter
+    TableFooter,
+    Pills,
 }

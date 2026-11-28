@@ -165,7 +165,7 @@ interface CustomSpeechRecognition extends EventTarget {
 }
 
 interface OrderTypes {
-    name: string;
+    label: string;
     value: string;
 }
 
@@ -175,8 +175,8 @@ interface SelectablePillsProps {
     onChange: (selectedOptions: string[]) => void;
 }
 
-type OrderType = typeof orderTypeValues[number]["name"];
-type OrderStatus = typeof orderStatusValues[number]["name"];
+type OrderType = typeof orderTypeValues[number]["value"];
+type OrderStatus = typeof orderStatusValues[number]["value"];
 
 interface OrderListProps {
     id: number;
@@ -188,6 +188,7 @@ interface OrderListProps {
 }
 
 interface ProductStockProps {
+    productId: number;
     productName: string;
     productImage: string;
     productCategory: OrderType;

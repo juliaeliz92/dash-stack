@@ -19,7 +19,7 @@ export function SideNavigation() {
 
     const location = useLocation();
 
-    return (<Sidebar className="overflow-auto">
+    return (<Sidebar className="overflow-auto border-none">
         <SidebarContent className="bg-white dark:bg-gray-900">
             <SidebarHeader>
                 <div className="hidden md:block md:mt-4">

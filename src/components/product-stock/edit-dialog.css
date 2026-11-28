@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+.placeholder-container {
+    position: relative;
+    @variant hover {
+        img {
+            opacity: 0.3;
+        }
+    }
+
+    @variant hover {
+        .middle {
+            opacity: 1;
+        }
+    }
+}
