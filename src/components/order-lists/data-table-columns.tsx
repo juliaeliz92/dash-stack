@@ -30,7 +30,7 @@ const orderListTableColumns = columnHelper.columns([
   }),
   columnHelper.accessor("orderStatus", {
     header: () => <div className="font-bold">STATUS</div>,
-    cell: ({ row }) => <Label label={row.getValue<string>("orderStatus")} labelList={orderListStatusLabelColors} />
+    cell: ({ row }) => <Label label={row.getValue<string>("orderStatus")} labelList={orderListStatusLabelColors} className="w-[100px]" />
   }),
 ])
 

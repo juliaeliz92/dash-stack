@@ -56,7 +56,7 @@ const InboxTableColumns = columnHelper.columns([
       const label = row.getValue<string>("label");
       return (
         <div className="flex gap-4">
-          {label && <Label label={label} labelList={inboxDefaultLabels}/>}
+          {label && <Label label={label} labelList={inboxDefaultLabels} className="w-[100px]" />}
           {row.getValue("emailSubject")}
         </div>
       )

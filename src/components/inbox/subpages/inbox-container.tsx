@@ -28,7 +28,7 @@ function InboxContainer({ inboxListData, isInboxListLoading, inboxListError }: {
             !isInboxListLoading && inboxListData && inboxListData.inboxList.length > 0 && (
                 <div className="flex-1 flex flex-col gap-4">
                     <Card className="flex p-0">
-                        <div className="overflow-hidden rounded-md border">
+                        <div className="overflow-hidden rounded-md border border-gray-200">
                             <DataTable columns={inboxTableColumns} data={inboxListData?.inboxList || []} />
                         </div>
                     </Card>

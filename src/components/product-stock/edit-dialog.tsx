@@ -124,38 +124,38 @@ function EditDialog() {
                                     />
                                 </Field>
                             </div>
-                            <div className="col-span-12 text-left text-sm font-medium flex flex-col gap-2">
+                            <div className="col-span-12 md:col-span-6 text-left text-sm font-medium flex flex-col gap-2">
                                 <Field>
                                     <FieldLabel htmlFor="availableColors" className="text-sm font-medium">
                                         Available Colors
                                     </FieldLabel>
                                     <Pills items={colorPills} id="availableColors"/>
                                 </Field>
-                                <div className="">
-                                    <Field className="w-[75%]">
-                                        <FieldLabel htmlFor="addColor" className="text-sm font-medium">
-                                            Add Color by Name or Hex Code
-                                        </FieldLabel>
-                                        <Input
-                                            id="addColor"
-                                            type="text"
-                                            placeholder="Enter color name or hex code"
-                                            className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50"
-                                        />
-                                        <Button>Add Color</Button>
-                                    </Field>
-                                    <Field className="w-[75%]">
-                                        <FieldLabel htmlFor="colorPicker" className="text-sm font-medium">
-                                            Add Color with Color Picker
-                                        </FieldLabel>
-                                        <Input
-                                            id="colorPicker"
-                                            type="color"
-                                            className="mt-1 rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50"
-                                        />
-                                        <Button>Add Color</Button>
-                                    </Field>
-                                </div>
+                            </div>
+                            <div className="col-span-12 text-left text-sm font-medium flex flex-col md:flex-row gap-2">
+                                <Field className="w-[75%] mb-2">
+                                    <FieldLabel htmlFor="addColor" className="text-sm font-medium">
+                                        Add Color by Name or Hex Code
+                                    </FieldLabel>
+                                    <Input
+                                        id="addColor"
+                                        type="text"
+                                        placeholder="Enter color name or hex code"
+                                        className="mt-1 w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50"
+                                    />
+                                    <Button className="max-w-[100px]">Add Color</Button>
+                                </Field>
+                                <Field className="w-[75%]">
+                                    <FieldLabel htmlFor="colorPicker" className="text-sm font-medium">
+                                        Add Color with Color Picker
+                                    </FieldLabel>
+                                    <Input
+                                        id="colorPicker"
+                                        type="color"
+                                        className="mt-1 rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-500 focus:ring-opacity-50"
+                                    />
+                                    <Button className="max-w-[100px]">Add Color</Button>
+                                </Field>
                             </div>
                         </div>
                     </div>

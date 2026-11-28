@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 function TableFooter({ isPreviousPage, previousPage, isNextPage, nextPage, firstIndex, setFirstIndex, secondIndex, setSecondIndex, count }: 
     {isPreviousPage: boolean, previousPage: () => void, isNextPage: boolean, nextPage: () => void, firstIndex: number, setFirstIndex: (index: number) => void, secondIndex: number, setSecondIndex: (index: number) => void, count: number}) {
   return (
-      <div className="flex justify-between py-5">
+      <div className="flex justify-between py-5 px-4">
           <p className="text-[12px] text-muted-foreground">
               Showing {firstIndex + 1} - {secondIndex} of {count}
           </p>

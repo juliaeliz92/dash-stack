@@ -1,12 +1,12 @@
 import { type labelColor } from "@/types";
 
-function Label({ label, labelList }: { label: string, labelList: labelColor[] }) {
+function Label({ label, labelList, className }: { label: string, labelList: labelColor[], className?: string }) {
  
   const labelColor = labelList.find((l) => l.value === label.toLowerCase());
 
   return (
-    <div className={`flex items-center space-x-2 justify-center p-1 rounded min-w-[20%] max-w-[40%] ${labelColor?.backgroundColor || "bg-gray-200"}`}>
-      <span className={`text-[0.7rem] font-medium ${labelColor?.textColor || "text-gray-700"}`}>{label}</span>
+    <div className={`flex items-center justify-center p-1 rounded ${labelColor?.backgroundColor || "bg-gray-200"} ${className || ""}`}>
+      <span className={`text-[0.7rem] font-medium ${labelColor?.textColor || "text-gray-700"}`}>{label[0].toUpperCase()+label.slice(1)}</span>
     </div>
   );
 }

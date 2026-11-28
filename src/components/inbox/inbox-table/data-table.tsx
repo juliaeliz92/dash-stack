@@ -91,7 +91,7 @@ function DataTable<TData extends RowData>({ columns, data }: DataTableProps<TDat
 
   return (
     <>
-      <div className="flex items-center justify-between p-4 gap-4">
+      <div className="flex items-center justify-between p-4 gap-4 border-b border-gray-200">
         <SearchInput placeholder="Search mail" />
         <ButtonContainer buttonGroups={inboxTableButtonGroups} />
       </div>
@@ -102,7 +102,7 @@ function DataTable<TData extends RowData>({ columns, data }: DataTableProps<TDat
               return (
               <TableRow
                 key={row.id}
-                className={`hover:cursor-pointer ${row.getIsSelected() ? "bg-blue-50" : undefined}`}
+                className={`hover:cursor-pointer border border-gray-200 ${row.getIsSelected() ? "bg-blue-50" : undefined}`}
                 onClick={() => navigate(`/inbox/conversation/${row.getValue<string>("id")}`)}
               >
                 {row.getVisibleCells().map((cell) => 

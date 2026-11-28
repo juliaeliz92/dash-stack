@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { orderStatusValues, orderTypeValues } from "@/constants";
 import { SelectablePills } from "@/components";
 
+
 function FilterBar({ updateFilters }: { updateFilters: (dateFilter: Date | undefined, selectedOrderTypes: string[], selectedOrderStatuses: string[]) => void }) {
     const [dateFilter, setDateFilter] = useState<Date | undefined>(undefined);
     const [selectedOrderTypes, setSelectedOrderTypes] = useState<string[]>([]);
@@ -19,14 +20,18 @@ function FilterBar({ updateFilters }: { updateFilters: (dateFilter: Date | undef
 
     return (
         <NavigationMenu className="border border-gray-200 rounded-lg text-[12px] font-bold bg-white">
-            <NavigationMenuList>
-                <NavigationMenuItem className="p-2 border-r border-gray-200">
-                    <Funnel size={20} />
+            <NavigationMenuList className="flex flex-col md:flex-row">
+                <NavigationMenuItem 
+                    className="py-2 w-full border-b border-gray-200 md:border-b-0 flex justify-center md:border-r md:border-gray-200 md:px-0"
+                >
+                    <Button variant="ghost" disabled>
+                        <Funnel size={20} />
+                    </Button>
                 </NavigationMenuItem>
-                <NavigationMenuItem className="p-2 border-r border-gray-200">
-                    <span>Filter By</span>
+                <NavigationMenuItem className="py-2 w-full border-b border-gray-200 md:border-b-0 flex justify-center md:border-r md:border-gray-200 md:px-0">
+                    <Button variant="ghost" disabled>Filter By</Button>
                 </NavigationMenuItem>
-                <NavigationMenuItem className="p-2 border-r border-gray-200">
+                <NavigationMenuItem className="py-2 w-full border-b border-gray-200 md:border-b-0 flex justify-center md:border-r md:border-gray-200 md:px-0">
                     <NavigationMenuTrigger className="text-[12px] font-bold">
                         {dateFilter ? dateFilter.toLocaleDateString("en-US", { dateStyle: "long" }) : "Date"}
                     </NavigationMenuTrigger>
@@ -41,7 +46,7 @@ function FilterBar({ updateFilters }: { updateFilters: (dateFilter: Date | undef
                         />
                     </NavigationMenuContent>
                 </NavigationMenuItem>
-                <NavigationMenuItem className="p-2 border-r border-gray-200">
+                <NavigationMenuItem className="py-2 w-full border-b border-gray-200 md:border-b-0 flex justify-center md:border-r md:border-gray-200 md:px-0">
                     <NavigationMenuTrigger className="text-[12px] font-bold">
                         Order Type
                     </NavigationMenuTrigger>
@@ -64,7 +69,7 @@ function FilterBar({ updateFilters }: { updateFilters: (dateFilter: Date | undef
                         </div>
                     </NavigationMenuContent>
                 </NavigationMenuItem>
-                <NavigationMenuItem className="p-2 border-r border-gray-200">
+                <NavigationMenuItem className="py-2 w-full border-b border-gray-200 md:border-b-0 flex justify-center md:border-r md:border-gray-200 md:px-0">
                     <NavigationMenuTrigger className="text-[12px] font-bold">
                         Order Status
                     </NavigationMenuTrigger>
@@ -87,7 +92,7 @@ function FilterBar({ updateFilters }: { updateFilters: (dateFilter: Date | undef
                         </div>
                     </NavigationMenuContent>
                 </NavigationMenuItem>
-                <NavigationMenuItem className="p-2">
+                <NavigationMenuItem className="py-2 w-full border-b border-gray-200 md:border-b-0 flex justify-center md:border-r md:border-gray-200 md:px-0">
                     <Button
                         variant="ghost"
                         className="flex items-center gap-2 text-[12px] font-bold text-red-500"
@@ -104,6 +109,7 @@ function FilterBar({ updateFilters }: { updateFilters: (dateFilter: Date | undef
                 </NavigationMenuItem>
             </NavigationMenuList>
         </NavigationMenu>
+        
     )
 }
 
